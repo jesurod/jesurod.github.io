@@ -91,6 +91,8 @@ p { margin: 0; max-width: 64ch; }
 .scene a:is(:hover, :focus-visible, [aria-current]) b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .2em; }
 .trio { display: flex !important; align-items: flex-end; gap: 4%; }
 .trio img { width: 30%; height: auto; }
+/* arrows for the sliding row, only on smaller screens */
+.slide { display: none; }
 /* how deep each object sits */
 .o1, .o4, .o5 { margin-bottom: 52px; }
 .o2 { margin-bottom: 16px; max-width: 158px; }
@@ -177,6 +179,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
   .berg { width: 680px; }
   .under { width: 874px; }
   .scene ul { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; gap: 6px; }
+  /* the whole row can be swiped, gaps and water included */
+  .scene ul, .scene a { pointer-events: auto; }
+  .slide:not([hidden]) {
+    display: block; position: absolute; z-index: 3; bottom: 14px; width: 44px; height: 44px; padding: 0;
+    pointer-events: auto; cursor: pointer; border: 0; border-radius: 50%;
+    background: #fff; color: var(--navy); font: 600 20px/1 Archivo, Arial, sans-serif;
+  }
+  .prev-obj { left: 12px; }
+  .next-obj { right: 12px; }
   .scene li { flex: 0 0 min(44vw, 190px); scroll-snap-align: center; }
   .scene a { height: 310px; }
   .o2 { max-width: 128px; }

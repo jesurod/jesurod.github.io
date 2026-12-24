@@ -72,6 +72,23 @@
     if (a.closest('.next')) document.querySelector(a.hash).focus({ preventScroll: true });
   });
 
+  // Arrows of the sliding row: each one hides when there is nothing left on its side
+  const prev = document.querySelector('.prev-obj');
+  const next = document.querySelector('.next-obj');
+  const updateArrows = () => {
+    prev.hidden = list.scrollLeft < 8;
+    next.hidden = list.scrollLeft > list.scrollWidth - list.clientWidth - 8;
+  };
+  const slide = direction => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollBy({ left: direction * list.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => slide(-1));
+  next.addEventListener('click', () => slide(1));
+  list.addEventListener('scroll', updateArrows, { passive: true });
+  addEventListener('resize', updateArrows);
+  updateArrows();
+
   addEventListener('popstate', () => route(true));
   addEventListener('resize', placeRope);
   addEventListener('load', placeRope);
