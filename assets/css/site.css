@@ -116,10 +116,12 @@ p { margin: 0; max-width: 64ch; }
 .sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; margin: clamp(32px, 4vw, 52px) 0 0; }
 .sum dd { margin: 4px 0 0; font-size: 20px; line-height: 1.4; }
 
-.me { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 48px; align-items: start; }
+.me { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 48px; }
+.me h2 { margin-top: -.17em; } /* capital letters level with the top of the photo */
 .me p { margin-top: 16px; font-size: 20px; line-height: 1.5; }
 .me .repo { margin-top: 24px; font-size: 17px; }
-.face { position: relative; width: clamp(130px, 17vw, 220px); height: auto; aspect-ratio: 4/5; margin-top: clamp(-96px, -7vw, -56px); object-fit: cover; object-position: 50% 22%; border: 6px solid #fff; border-radius: 12px; background: #fff; }
+/* as tall as the text next to it: height 0 keeps the photo from stretching the row */
+.face { width: clamp(180px, 19vw, 240px); height: 0; min-height: 100%; object-fit: cover; object-position: 50% 22%; border: 6px solid #fff; border-radius: 12px; background: #fff; }
 .facts { padding-block: clamp(32px, 4vw, 56px); }
 .facts dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 56px; }
 .facts dt { color: var(--gold); font-weight: 600; }
@@ -185,7 +187,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 }
 @media (max-width: 700px) {
   .me, .facts dl { grid-template-columns: minmax(0, 1fr); }
-  .face { margin-top: -20px; }
+  .me h2 { margin-top: 0; }
+  .face { width: 150px; height: auto; min-height: 0; aspect-ratio: 4/5; }
   .plane p { font-size: 16px; max-width: 230px; }
   .plane i { flex-basis: 14px; }
   .plane svg { flex-basis: 72px; width: 72px; }
